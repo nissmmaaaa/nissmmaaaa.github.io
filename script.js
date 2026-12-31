@@ -1,3 +1,4 @@
+
 /* =========================
    PROJECT DATA
 ========================= */
@@ -5,6 +6,26 @@
 const projects = [
     {
         number: "01",
+        title: "MarketPilot AI",
+        category: "Agentic AI · Generative AI",
+        description:
+            "An agentic marketing campaign assistant combining Retrieval-Augmented Generation (RAG) with a multi-stage AI workflow. Retrieves relevant marketing knowledge and uses Gemini and LangGraph to plan, generate, review, and conditionally revise marketing campaigns.",
+        technologies: [
+            "Python",
+            "LangGraph",
+            "RAG",
+            "FAISS",
+            "Sentence Transformers",
+            "Gemini API",
+            "FastAPI",
+            "Streamlit"
+        ],
+        github: "https://github.com/nissmmaaaa/marketpilot-ai",
+        featured: true
+    },
+
+    {
+        number: "02",
         title: "Projectly",
         category: "Multi-Agent AI",
         description:
@@ -22,7 +43,7 @@ const projects = [
     },
 
     {
-        number: "02",
+        number: "03",
         title: "AeroGuard AI",
         category: "Predictive Maintenance",
         description:
@@ -39,7 +60,7 @@ const projects = [
     },
 
     {
-        number: "03",
+        number: "04",
         title: "CleanSlate",
         category: "Data Science · Web Application",
         description:
@@ -54,7 +75,7 @@ const projects = [
     },
 
     {
-        number: "04",
+        number: "05",
         title: "PathForge",
         category: "Generative AI",
         description:
@@ -71,11 +92,11 @@ const projects = [
     },
 
     {
-        number: "05",
+        number: "06",
         title: "AI-Based Product Return Reason Analyser",
         category: "AI Automation",
         description:
-            "An n8n automation workflow that converts unstructured customer return reasons into structured, categorized data and generates real-time product quality alerts.",
+            "An n8n automation workflow that converts unstructured customer return reasons into structured, categorized data and generates product quality alerts.",
         technologies: [
             "n8n",
             "OpenAI API"
@@ -84,7 +105,7 @@ const projects = [
     },
 
     {
-        number: "06",
+        number: "07",
         title: "Garden Shop Business Analysis",
         category: "Data Analytics",
         description:
@@ -99,7 +120,7 @@ const projects = [
     },
 
     {
-        number: "07",
+        number: "08",
         title: "Reclaimr",
         category: "Application Development",
         description:
@@ -119,6 +140,8 @@ const projects = [
 const projectGrid = document.getElementById("projectGrid");
 
 function renderProjects() {
+
+    if (!projectGrid) return;
 
     projectGrid.innerHTML = projects.map(project => {
 
@@ -150,7 +173,7 @@ function renderProjects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     class="project-link"
-                    aria-label="Visit GitHub profile for ${project.title}"
+                    aria-label="View ${project.title} on GitHub"
                 >
                     <span>View on GitHub</span>
                     <span class="arrow">↗</span>
@@ -173,21 +196,21 @@ renderProjects();
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
+if (menuToggle && navLinks) {
 
-    navLinks.classList.toggle("active");
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
 
-});
+    document.querySelectorAll(".nav-links a").forEach(link => {
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        navLinks.classList.remove("active");
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+        });
 
     });
 
-});
+}
 
 
 /* =========================
@@ -234,8 +257,11 @@ observeElements();
    FOOTER YEAR
 ========================= */
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
 
 
 /* =========================
